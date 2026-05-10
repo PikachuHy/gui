@@ -1,0 +1,12 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "metal",
+    srcs = glob(["*.mm.cpp"]),
+    hdrs = glob(["*.hpp"]),
+    includes = ["../core"],
+    copts = ["-x", "objective-c++"],
+    visibility = ["//visibility:public"],
+    deps = ["//core"],
+    linkopts = ["-framework", "QuartzCore"],
+)

@@ -1,0 +1,19 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "core",
+    srcs = [
+        "render_object.cpp",
+        "view.cpp",
+        "reconciler.cpp",
+    ],
+    hdrs = glob(["*.hpp"]),
+    visibility = ["//visibility:public"],
+    linkopts = select({
+        "@platforms//os:macos": [
+            "-framework", "Metal",
+            "-framework", "AppKit",
+        ],
+        "//conditions:default": [],
+    }),
+)

@@ -1,0 +1,6 @@
+build --cxxopt=-std=c++23
+build --cxxopt=-stdlib=libc++
+build --host_cxxopt=-std=c++23
+build --apple_platform_type=macos
+build --macos_minimum_os=14.0
+build --objccopt=-std=c++23

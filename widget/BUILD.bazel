@@ -1,0 +1,15 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "widget",
+    srcs = glob(["*.cpp"]),
+    hdrs = glob(["*.hpp"]),
+    includes = ["../core", "../layout"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//core",
+        "//layout",
+        "@libpng//:libpng",
+        "@libjpeg_turbo//:libjpeg",
+    ],
+)

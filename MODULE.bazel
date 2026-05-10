@@ -1,0 +1,37 @@
+module(name = "gui")
+
+bazel_dep(name = "platforms", version = "0.0.10")
+bazel_dep(name = "rules_cc", version = "0.1.0")
+
+# Use Homebrew-installed libpng and libjpeg-turbo (no network download needed)
+new_local_repository = use_repo_rule("@bazel_tools//tools/build_defs/repo:local.bzl", "new_local_repository")
+
+new_local_repository(
+    name = "libpng",
+    path = "/usr/local/Cellar/libpng/1.6.58",
+    build_file_content = """
+load("@rules_cc//cc:defs.bzl", "cc_library")
+cc_library(
+    name = "libpng",
+    hdrs = glob(["include/*.h", "include/libpng16/*.h"]),
+    includes = ["include"],
+    linkopts = ["-L/usr/local/Cellar/libpng/1.6.58/lib", "-lpng16", "-lz"],
+    visibility = ["//visibility:public"],
+)
+""",
+)
+
+new_local_repository(
+    name = "libjpeg_turbo",
+    path = "/usr/local/Cellar/jpeg-turbo/3.1.4.1",
+    build_file_content = """
+load("@rules_cc//cc:defs.bzl", "cc_library")
+cc_library(
+    name = "libjpeg",
+    hdrs = glob(["include/*.h"]),
+    includes = ["include"],
+    linkopts = ["-L/usr/local/Cellar/jpeg-turbo/3.1.4.1/lib", "-ljpeg"],
+    visibility = ["//visibility:public"],
+)
+""",
+)

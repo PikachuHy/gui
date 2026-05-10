@@ -1,0 +1,17 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "testing",
+    srcs = ["raster_painter.cpp"],
+    hdrs = glob(["*.hpp"]),
+    includes = ["../core"],
+    visibility = ["//visibility:public"],
+    deps = ["//core"],
+    linkopts = select({
+        "@platforms//os:macos": [
+            "-framework", "CoreText",
+            "-framework", "CoreGraphics",
+        ],
+        "//conditions:default": [],
+    }),
+)

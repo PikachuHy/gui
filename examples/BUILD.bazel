@@ -1,0 +1,112 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+_EXAMPLE_INCLUDES = ["../core", "../layout", "../metal", "../platform/mac"]
+
+cc_binary(
+    name = "hello",
+    srcs = ["hello.cpp"],
+    includes = _EXAMPLE_INCLUDES,
+    deps = [
+        "//core",
+        "//layout",
+        "//metal",
+        "//platform/mac:mac",
+    ],
+)
+
+cc_binary(
+    name = "animation_demo",
+    srcs = ["animation_demo.cpp"],
+    includes = _EXAMPLE_INCLUDES,
+    deps = [
+        "//core",
+        "//layout",
+        "//metal",
+        "//platform/mac:mac",
+    ],
+)
+
+cc_binary(
+    name = "text_input_demo",
+    srcs = ["text_input_demo.cpp"],
+    includes = _EXAMPLE_INCLUDES,
+    deps = [
+        "//core",
+        "//layout",
+        "//metal",
+        "//platform/mac:mac",
+    ],
+)
+
+cc_binary(
+    name = "rendering_demo",
+    srcs = ["rendering_demo.cpp"],
+    includes = _EXAMPLE_INCLUDES,
+    deps = [
+        "//core",
+        "//layout",
+        "//metal",
+        "//platform/mac:mac",
+    ],
+)
+
+cc_binary(
+    name = "scroll_demo",
+    srcs = ["scroll_demo.cpp"],
+    includes = _EXAMPLE_INCLUDES,
+    deps = [
+        "//core",
+        "//layout",
+        "//metal",
+        "//platform/mac:mac",
+    ],
+)
+
+cc_binary(
+    name = "menu_demo",
+    srcs = ["menu_demo.cpp"],
+    includes = _EXAMPLE_INCLUDES,
+    deps = [
+        "//core",
+        "//layout",
+        "//metal",
+        "//platform/mac:mac",
+    ],
+)
+
+cc_binary(
+    name = "ime_hello",
+    srcs = ["ime_hello.cpp"],
+    includes = _EXAMPLE_INCLUDES,
+    deps = [
+        "//core",
+        "//layout",
+        "//metal",
+        "//platform/mac:mac",
+    ],
+)
+
+cc_binary(
+    name = "color_demo",
+    srcs = ["color_demo.cpp"],
+    includes = _EXAMPLE_INCLUDES,
+    deps = [
+        "//core",
+        "//layout",
+        "//metal",
+        "//platform/mac:mac",
+    ],
+)
+
+cc_binary(
+    name = "widget_demo",
+    srcs = ["widget_demo.cpp"],
+    includes = _EXAMPLE_INCLUDES + ["../widget"],
+    deps = [
+        "//core",
+        "//layout",
+        "//metal",
+        "//platform/mac:mac",
+        "//widget",
+    ],
+)

@@ -1,0 +1,15 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "layout",
+    srcs = glob(["*.cpp"]),
+    hdrs = glob(["*.hpp"]),
+    includes = ["../core"],
+    copts = ["-Wno-enum-enum-conversion", "-Wno-enum-constexpr-conversion"],
+    visibility = ["//visibility:public"],
+    deps = ["//core"],
+    linkopts = select({
+        "@platforms//os:macos": ["-framework", "CoreText"],
+        "//conditions:default": [],
+    }),
+)

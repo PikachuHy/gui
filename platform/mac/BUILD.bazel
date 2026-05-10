@@ -1,0 +1,19 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "mac",
+    srcs = glob(["*.mm.cpp"]),
+    hdrs = glob(["*.hpp"]),
+    includes = ["../../core", "../../metal"],
+    copts = ["-x", "objective-c++"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//core",
+        "//metal",
+    ],
+    linkopts = [
+        "-framework", "Metal",
+        "-framework", "QuartzCore",
+        "-framework", "AppKit",
+    ],
+)

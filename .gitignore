@@ -1,0 +1,5 @@
+.superpowers/
+.worktrees/
+build/
+.claude/
+bazel-*
